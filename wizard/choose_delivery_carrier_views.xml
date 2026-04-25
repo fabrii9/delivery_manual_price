@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Heredar la vista del wizard para hacer el precio del envío editable manualmente -->
+    <record id="choose_delivery_carrier_view_form_manual_price" model="ir.ui.view">
+        <field name="name">choose.delivery.carrier.form.manual.price</field>
+        <field name="model">choose.delivery.carrier</field>
+        <field name="inherit_id" ref="delivery.choose_delivery_carrier_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Reemplazar el bloque del precio para quitar readonly y agregar hint -->
+            <xpath expr="//label[@for='display_price']" position="replace">
+                <label for="display_price" string="Cost (editable)"/>
+            </xpath>
+            <xpath expr="//field[@name='display_price']" position="replace">
+                <field name="display_price"
+                       widget="monetary"
+                       options="{'currency_field': 'currency_id'}"
+                       invisible="not carrier_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
